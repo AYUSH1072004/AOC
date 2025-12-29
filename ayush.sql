@@ -1,0 +1,497 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Dec 27, 2025 at 12:29 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `ayush`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `announcements`
+--
+
+CREATE TABLE `announcements` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `photo` longtext DEFAULT NULL,
+  `link` varchar(255) DEFAULT NULL,
+  `end_date` date NOT NULL,
+  `description` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `announcements`
+--
+
+INSERT INTO `announcements` (`id`, `title`, `photo`, `link`, `end_date`, `description`, `created_at`, `updated_at`) VALUES
+(1, 'ayush', 'data:image/jpeg;base64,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AUllIAAAAAABZRYLAsBQgIoiwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWAC0AAAEsIoiiAAAAAAAAAAAAAAAAAAAAAAAAAAqCwAAAAAALAWUAFAAABCyhKCQsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABZQCgAAEAKCSiLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUiiWUtlJLACglBjYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALKJYLKUAAhQIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQFGNgyShABYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsApKoBICwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCgxyhFEWBYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKFQJYUpFgASkWAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAACkWACygAEBbKJcSgASwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWUiwWCywAAsAABYKgsBYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgsABYLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACpQCLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABZRLAAACwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSKIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxzTzjzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzigSTTizzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz7TwYCxTCpTzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyw/IgswiJIE+DzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxtegedueLO/cPfzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyr0kKMevP8AXr2A888888888888888888888888888888888z2lTjDHHTQRc888888888888888888888888888888888YFOXayAbn38888888888888888888888888888888888888qLPvfTP8888888888888888888888888888888888888886Pvrr8Tc888888888888888888888888888888888888X0Kvj84x888888888888888888888888888888888888omS8888PO88888888888888888888888888888888888oU8PW88sDC88888888888888888888888888888888888gcVnL84z74c8888888888888888888888888888884A888+1DjiH3Xu38s888888888888888888888888888o4AI0gW9LXLzAnrKfU888888888888888888888888888sMAgAXVrgDCjCbDXSY88888888888888888888888888888oQ8znqaL7TrHgXggc88888888888888888888888888sQ8AkgPPznzriQQQs4o888088888888888888888888888E04Qgo8800cwEMAU8s888s08888888888888888888888MMs0MckoMU80cQAU888888k8888888888888888888888888o0088U8IQAAAQ84U8wAE88888888888888888888888888Y8co084QAAAQ08UoI8888888888888888888888888888w80Qwg0IAAAE888IA888888888888888888888888884s0Y8oII8AAAAI0ssY88888888888888888888888888884o8888888IUAgE8cs8888888888888888888888888888888888888IAAEQ4888888888888888888888888888888s8c888888MAAQcg8888888888888888888888888888888888888888sQcgs0088888888888888888888888888888888888888s8gAcoU88888888888888888888888888888888888888soA80kgYM88888888888888888888888888888888888884UsAEAwc8888888888888888888888888888888888888444sUAAgc88888888888888888888888888888888888848o8EAAE8888888888888888888888888888888888888ogsYMYU888888888888888888888888888888888888884Acs88888888888888888888888888888888888888888gU4088888888888888888888888888888888888888888M04g4408888888888888888888888888888880888888808oU8cc8888888888888888888888888888888888888c88sc8s88888888888888888888888888888888s8888888888888888888888888888888888888888888888888888888888888888888888888888888888888488888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888c88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888/8QAHxEBAAEFAQADAQAAAAAAAAAAAREAICExUEEQMKBg/9oACAEDAQE/EPw8TcJFGHiMAfiL4wFQMcESxWsRTn6O9aXhDhmpiKGE+jVagBxD9V7F+EmllniD7Tu9YI/moxxki/Q4217o4ze65rzjOrxOKSOJ6NLN4w1kcP2amwfTOIp4Qoi0tH9d3//EACIRAQACAQQCAwEBAAAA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', 'https://example.com', '2025-12-24', 'ayush', '2025-12-24 14:27:49', '2025-12-24 14:27:49'),
+(4, 'sqwwswss', 'announcements/JngyueYwGVPza8W6pGaMMCnoBRn5SFmBOlIJUgrV.jpg', 'https://example.com', '2025-12-25', 'wsassaaSA', '2025-12-24 19:51:54', '2025-12-24 19:51:54'),
+(5, 'QDQWDQWDWSD', 'announcements/why0Qw9RSICfWtTlgKWPJRe5sjSP2Zb6kKU1t80b.jpg', 'https://grok.com/', '2025-12-25', 'fdwdddd', '2025-12-24 19:52:22', '2025-12-24 19:52:22'),
+(6, 'weEWAFWDF', 'announcements/cq2bzWbNxvw6bvuJB5evcL0xMdcugGqmIZcrHjxs.jpg', 'https://grok.com/', '2025-12-25', 'sfeWEFWEFWEFWEF', '2025-12-24 19:53:31', '2025-12-24 19:53:31'),
+(8, 'hjfjjtjjhy', 'announcements/QZTKc1yomTCCeI9nztBVF3cN5LhSzv1Ocn5Bgx1L.jpg', 'https://example.com', '2025-12-25', 'hjtjtjyjtj', '2025-12-25 10:39:21', '2025-12-25 10:39:21'),
+(9, 'Krishna', 'announcements/N3H45egtpxwp7rTY2nyjncYnWhxcXJlDfFJB8Xlk.jpg', 'https://google.com', '2025-12-26', 'Jay Shree Krishna', '2025-12-26 16:43:07', '2025-12-26 16:43:07');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cache`
+--
+
+CREATE TABLE `cache` (
+  `key` varchar(255) NOT NULL,
+  `value` mediumtext NOT NULL,
+  `expiration` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cache_locks`
+--
+
+CREATE TABLE `cache_locks` (
+  `key` varchar(255) NOT NULL,
+  `owner` varchar(255) NOT NULL,
+  `expiration` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `events`
+--
+
+CREATE TABLE `events` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `link` varchar(255) NOT NULL,
+  `photo` longtext DEFAULT NULL,
+  `description` text NOT NULL,
+  `end_date` date NOT NULL,
+  `status` enum('upcoming','recent','past') NOT NULL DEFAULT 'upcoming',
+  `is_manual` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `events`
+--
+
+INSERT INTO `events` (`id`, `title`, `link`, `photo`, `description`, `end_date`, `status`, `is_manual`, `created_at`, `updated_at`) VALUES
+(9, 'ma bagalamukhi', 'https://grok.com/', 'events/ijmyZJhjCDujXkntB0I1ClKdlAOeCgdAQHcdQLTM.jpg', 'jay ma', '2025-12-23', 'recent', 0, '2025-12-24 17:21:22', '2025-12-24 17:21:22'),
+(10, 'qwd', 'http://localhost:5174/add/announcement', 'events/zHL5cgfPsJy9Mv54mSkYtcchdWZcrDCqgpkBbmfI.jpg', 'ww', '2025-11-24', 'past', 0, '2025-12-24 17:33:24', '2025-12-25 09:58:41'),
+(11, 'qwd', 'http://localhost:5174/add/announcement', 'events/XdUxd1qsOsw2Z3OXfgMZNee0ln0SMmxcMEyF866D.jpg', 'wdd', '2025-11-24', 'past', 0, '2025-12-24 17:33:46', '2025-12-25 10:37:41'),
+(14, 'qwef', 'https://example.com', 'events/GJ1MFaTeteFFgvjLXpeFvpaKLIxiuyUhF2Jw1JTB.jpg', 'uiyvbvfudbu', '2025-12-24', 'recent', 1, '2025-12-25 08:57:24', '2025-12-25 09:20:03'),
+(15, 'ygvgygv', 'http://localhost:5174/add/announcement', 'events/QN3pVvx388FHx5zjAg6dgpEn3WUOAlr3mX4QVOvh.jpg', 'gyvgyuu', '2025-12-25', 'upcoming', 1, '2025-12-25 08:58:03', '2025-12-25 09:35:20'),
+(16, 'fdddty', 'https://example.com', 'events/hhtQSgTNBcP2vMHTkZ6UdOZqW7k9k6MQhBajG3Qm.jpg', 'ertygh', '2025-12-26', 'upcoming', 0, '2025-12-25 10:31:31', '2025-12-25 10:31:31');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `failed_jobs`
+--
+
+CREATE TABLE `failed_jobs` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `uuid` varchar(255) NOT NULL,
+  `connection` text NOT NULL,
+  `queue` text NOT NULL,
+  `payload` longtext NOT NULL,
+  `exception` longtext NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `jobs`
+--
+
+CREATE TABLE `jobs` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `queue` varchar(255) NOT NULL,
+  `payload` longtext NOT NULL,
+  `attempts` tinyint(3) UNSIGNED NOT NULL,
+  `reserved_at` int(10) UNSIGNED DEFAULT NULL,
+  `available_at` int(10) UNSIGNED NOT NULL,
+  `created_at` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `job_batches`
+--
+
+CREATE TABLE `job_batches` (
+  `id` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `total_jobs` int(11) NOT NULL,
+  `pending_jobs` int(11) NOT NULL,
+  `failed_jobs` int(11) NOT NULL,
+  `failed_job_ids` longtext NOT NULL,
+  `options` mediumtext DEFAULT NULL,
+  `cancelled_at` int(11) DEFAULT NULL,
+  `created_at` int(11) NOT NULL,
+  `finished_at` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `members`
+--
+
+CREATE TABLE `members` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `position` varchar(255) NOT NULL,
+  `rank` int(11) NOT NULL DEFAULT 0,
+  `category` varchar(255) DEFAULT NULL,
+  `photo` longtext DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `members`
+--
+
+INSERT INTO `members` (`id`, `name`, `position`, `rank`, `category`, `photo`, `created_at`, `updated_at`) VALUES
+(2, 'Krishna', 'Good', 1, NULL, 'members/lFNSp6W7nGcEpF4FhKaGpSCMMLaeIsRueckEACey.jpg', '2025-12-25 08:54:01', '2025-12-26 16:44:25');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `migrations`
+--
+
+CREATE TABLE `migrations` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `migration` varchar(255) NOT NULL,
+  `batch` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `migrations`
+--
+
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
+(1, '0001_01_01_000000_create_users_table', 1),
+(2, '0001_01_01_000001_create_cache_table', 1),
+(3, '0001_01_01_000002_create_jobs_table', 1),
+(4, '2025_12_16_111201_create_events_table', 1),
+(5, '2025_12_16_112815_create_personal_access_tokens_table', 1),
+(6, '2025_12_18_162458_add_is_manual_to_events_table', 1),
+(7, '2025_12_23_150412_create_members_table', 1),
+(8, '2025_12_23_150520_create_announcement_table', 1),
+(9, '2025_12_26_143400_create_registrations_table', 2),
+(10, '2025_12_27_143142_create_payments_table', 3);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `password_reset_tokens`
+--
+
+CREATE TABLE `password_reset_tokens` (
+  `email` varchar(255) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `payments`
+--
+
+CREATE TABLE `payments` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `registration_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `razorpay_order_id` varchar(255) NOT NULL,
+  `razorpay_payment_id` varchar(255) DEFAULT NULL,
+  `amount` int(11) NOT NULL,
+  `status` enum('created','success','failed') NOT NULL DEFAULT 'created',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `personal_access_tokens`
+--
+
+CREATE TABLE `personal_access_tokens` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `tokenable_type` varchar(255) NOT NULL,
+  `tokenable_id` bigint(20) UNSIGNED NOT NULL,
+  `name` text NOT NULL,
+  `token` varchar(64) NOT NULL,
+  `abilities` text DEFAULT NULL,
+  `last_used_at` timestamp NULL DEFAULT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `registrations`
+--
+
+CREATE TABLE `registrations` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `mobile` varchar(10) NOT NULL,
+  `surname` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `dob` date NOT NULL,
+  `gender` enum('Male','Female') NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `address` text NOT NULL,
+  `state` varchar(255) NOT NULL,
+  `city` varchar(255) NOT NULL,
+  `pincode` varchar(10) NOT NULL,
+  `ciap` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sessions`
+--
+
+CREATE TABLE `sessions` (
+  `id` varchar(255) NOT NULL,
+  `user_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` text DEFAULT NULL,
+  `payload` longtext NOT NULL,
+  `last_activity` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `password` varchar(255) NOT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `announcements`
+--
+ALTER TABLE `announcements`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `cache`
+--
+ALTER TABLE `cache`
+  ADD PRIMARY KEY (`key`);
+
+--
+-- Indexes for table `cache_locks`
+--
+ALTER TABLE `cache_locks`
+  ADD PRIMARY KEY (`key`);
+
+--
+-- Indexes for table `events`
+--
+ALTER TABLE `events`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `failed_jobs`
+--
+ALTER TABLE `failed_jobs`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
+
+--
+-- Indexes for table `jobs`
+--
+ALTER TABLE `jobs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `jobs_queue_index` (`queue`);
+
+--
+-- Indexes for table `job_batches`
+--
+ALTER TABLE `job_batches`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `members`
+--
+ALTER TABLE `members`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `migrations`
+--
+ALTER TABLE `migrations`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `password_reset_tokens`
+--
+ALTER TABLE `password_reset_tokens`
+  ADD PRIMARY KEY (`email`);
+
+--
+-- Indexes for table `payments`
+--
+ALTER TABLE `payments`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `payments_razorpay_order_id_unique` (`razorpay_order_id`),
+  ADD KEY `payments_registration_id_foreign` (`registration_id`);
+
+--
+-- Indexes for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
+  ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`),
+  ADD KEY `personal_access_tokens_expires_at_index` (`expires_at`);
+
+--
+-- Indexes for table `registrations`
+--
+ALTER TABLE `registrations`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `registrations_email_unique` (`email`);
+
+--
+-- Indexes for table `sessions`
+--
+ALTER TABLE `sessions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `sessions_user_id_index` (`user_id`),
+  ADD KEY `sessions_last_activity_index` (`last_activity`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `users_email_unique` (`email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `announcements`
+--
+ALTER TABLE `announcements`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `events`
+--
+ALTER TABLE `events`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+
+--
+-- AUTO_INCREMENT for table `failed_jobs`
+--
+ALTER TABLE `failed_jobs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `jobs`
+--
+ALTER TABLE `jobs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `members`
+--
+ALTER TABLE `members`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `migrations`
+--
+ALTER TABLE `migrations`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT for table `payments`
+--
+ALTER TABLE `payments`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `registrations`
+--
+ALTER TABLE `registrations`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `payments`
+--
+ALTER TABLE `payments`
+  ADD CONSTRAINT `payments_registration_id_foreign` FOREIGN KEY (`registration_id`) REFERENCES `registrations` (`id`) ON DELETE SET NULL;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
